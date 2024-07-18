@@ -88,7 +88,7 @@ check_marker(marker, 50, "Human", c(1, 5, 7)) |> DotPlot(pbmc, features = _) + s
 check_marker(marker, 50, "Human", c(3)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
 
-![dotplot_3](https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67){width=50%}
+<img src="https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67" alt="dopplot_3" width="50%"/>
 
 check_marker(marker, 50, "Human", c(0, 2, 4, 6)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
@@ -119,9 +119,10 @@ See the ultimate annotation:
 DimPlot(pbmc, reduction = "umap", label = TRUE, group.by = "anno")
 ```
 
-![umap_anno](https://github.com/user-attachments/assets/a3846941-a5af-4421-a4c7-e9292fcb5d59)
 
-You can get marker for a specific cell using easybio
+<img src="https://github.com/user-attachments/assets/a3846941-a5af-4421-a4c7-e9292fcb5d59" alt="umap_anno" width="50%"/>
+
+Also, You can get marker for a specific cell using easybio directly.
 
 ```r
 easybio::get_marker(spc = "Human", cell = c("Monocyte", "Neutrophil"))
