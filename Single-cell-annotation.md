@@ -90,6 +90,7 @@ check_marker(marker, 50, "Human", c(3)) |> DotPlot(pbmc, features = _) + scale_x
 
 <img src="https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67" alt="dopplot_3" width="50%"/>
 
+```r
 check_marker(marker, 50, "Human", c(0, 2, 4, 6)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
 
