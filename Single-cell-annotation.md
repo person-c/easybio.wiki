@@ -1,9 +1,11 @@
+# Run Seurat pbmc workflow
+
 Firstly, set the ggplot2 theme.
 
 ```r
 library(Seurat)
 library(ggplot2)
-library(data.table)
+library(easybio)
 
 theme_set(theme_classic())
 bf <- theme(
@@ -35,21 +37,67 @@ pbmc <- RunUMAP(pbmc, dims = 1:10)
 DimPlot(pbmc, reduction = "umap", label = TRUE)
 ```
 
+![umap](https://github.com/user-attachments/assets/a3b49016-1149-438c-87bf-46e6bd8bbbdb)
+
+# Use cellmarker2.0 to annoatate cluster
+
+To annotate cell, we need find the top genes for each cluster.
+
 ```r
 marker <- FindAllMarkers(pbmc)
-fwrite(marker, file.path(savedir, "exampleMarker.csv"))
+```
 
-easybio single cell workflow to annotate cell.
+Then, we can use the fucntion `check_marker` to help us to annotate each cluster. We look cluser 8 firstly.
+
+```r
+check_marker(marker, 50, "Human", c(8)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
+```
+
+```markdown
+Key: <cluster>
+   cluster        cell_name   markerWith     N
+    <fctr>           <char>       <list> <int>
+1:       8    Megakaryocyte PF4, PPB....    51
+2:       8 Endothelial cell CLDN5, C....    40
+3:       8         Platelet PF4, ITG....    14
+4:       8  Progenitor cell GATA2, S....     7
+5:       8       Fibroblast MYL9, SP....     6
+$Megakaryocyte
+[1] "PPBP"   "PF4"    "ITGA2B" "MYL9"   "GP9"    "TUBB1"  "NRGN"   "SPARC"  "GNG11"
+
+$Endothelial.cell
+[1] "PECAM1" "VWF"    "CDH5"   "CLDN5"  "CD34"   "FLT1"   "ENG"    "KDR"    "PLVAP"
+```
+
+![dotplot_8](https://github.com/user-attachments/assets/487865c7-74fc-4794-934c-3308581fde84)
+
+What happped behind this?
+
+- First, it will match the top 50 genes in cluster 8 in cellMarker2 database.
+- Next, the cell count encountered will be caculated for each matched cell, and print the result to help you check the possible cell type for the cluster.
+- Finaly, for the top2 cell encounterd, it will return its corresponding top marker in cellMarker2 database with  a list for later dotPot visulization.
+
+Another tip is to check the adjacent cluster simultaneouly since they are similar.
 
 ```r
 check_marker(marker, 50, "Human", c(1, 5, 7)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
-check_marker(marker, 50, "Human", c(8)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
+```
+![dotplot_1_5_7](https://github.com/user-attachments/assets/65ccc628-0196-47ff-b0b2-d742646df2a2)
+
+```r
 check_marker(marker, 50, "Human", c(3)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
+```
+
+![dotplot_3](https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67)
+
 check_marker(marker, 50, "Human", c(0, 2, 4, 6)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
 
+![dotplot_0_2_4_6](https://github.com/user-attachments/assets/30ce4e89-2ec2-4197-b4ef-23869eaf285e)
+
 According to the dotplot; We can annotate the clusters as follow
-``r
+
+```r
 cluster2cell <- easybio::finsert(expression(
   c(1, 5) == "Monocyte",
   c(7) == "DC",
@@ -71,7 +119,10 @@ See the ultimate annotation:
 DimPlot(pbmc, reduction = "umap", label = TRUE, group.by = "anno")
 ```
 
+![umap_anno](https://github.com/user-attachments/assets/a3846941-a5af-4421-a4c7-e9292fcb5d59)
+
 You can get marker for a specific cell using easybio
+
 ```r
 easybio::get_marker(spc = "Human", cell = c("Monocyte", "Neutrophil"))
 ```
