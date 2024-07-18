@@ -69,7 +69,7 @@ $Endothelial.cell
 [1] "PECAM1" "VWF"    "CDH5"   "CLDN5"  "CD34"   "FLT1"   "ENG"    "KDR"    "PLVAP"
 ```
 
-![dotplot_8](https://github.com/user-attachments/assets/487865c7-74fc-4794-934c-3308581fde84)
+![dotplot_8](https://github.com/user-attachments/assets/487865c7-74fc-4794-934c-3308581fde84){width=50%}
 
 What happped behind this?
 
@@ -88,7 +88,7 @@ check_marker(marker, 50, "Human", c(1, 5, 7)) |> DotPlot(pbmc, features = _) + s
 check_marker(marker, 50, "Human", c(3)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
 
-![dotplot_3](https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67)
+![dotplot_3](https://github.com/user-attachments/assets/73830ab7-ea28-4754-bf8c-a71990d23d67){width=50%}
 
 check_marker(marker, 50, "Human", c(0, 2, 4, 6)) |> DotPlot(pbmc, features = _) + scale_x_discrete(guide = guide_axis(angle = 60)) + bf
 ```
