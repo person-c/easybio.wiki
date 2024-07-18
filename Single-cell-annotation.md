@@ -37,7 +37,7 @@ pbmc <- RunUMAP(pbmc, dims = 1:10)
 DimPlot(pbmc, reduction = "umap", label = TRUE)
 ```
 
-![umap](https://github.com/user-attachments/assets/a3b49016-1149-438c-87bf-46e6bd8bbbdb)
+<img src="https://github.com/user-attachments/assets/a3b49016-1149-438c-87bf-46e6bd8bbbdb" alt="umap" width="50%" height="50%"/>
 
 # Use cellmarker2.0 to annoatate cluster
 
@@ -69,7 +69,7 @@ $Endothelial.cell
 [1] "PECAM1" "VWF"    "CDH5"   "CLDN5"  "CD34"   "FLT1"   "ENG"    "KDR"    "PLVAP"
 ```
 
-![dotplot_8](https://github.com/user-attachments/assets/487865c7-74fc-4794-934c-3308581fde84){width=50%}
+<img src="https://github.com/user-attachments/assets/487865c7-74fc-4794-934c-3308581fde84" alt="dopplot_8" width="50%"/>
 
 What happped behind this?
 
