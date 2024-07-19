@@ -1,4 +1,4 @@
-# GSEA visualization
+# GSEA
 
 The original function is from `fgsea` package, I make a little changes to make it look nicer.
 
@@ -30,7 +30,26 @@ plotGSEA(
 For best visualization, save the plot.
 
 
-# ORA visualization
+# ORA 
+
+Run ORA.
+
+```r
+foraRes <- fora(examplePathways, genes=tail(names(exampleRanks), 200), universe=names(exampleRanks))`r
+```
+
+View the result.
+
+```r
+# fix the pathway postion in y axis by  padj
+foraRes[, pathway := factor(pathway, levels = rev(pathway))]
+
+plotORA(data = foraRes[1:8], x = -log10(padj), y = pathway, size = overlap, fill = 'constant')
+```
+
+![ora](https://github.com/user-attachments/assets/50164e97-9f68-4546-b5f5-353bbe217862)
+<img src="https://github.com/user-attachments/assets/50164e97-9f68-4546-b5f5-353bbe217862" alt="ora" width="30%"/>
+
 
 
 
