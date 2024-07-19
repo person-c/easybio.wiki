@@ -47,8 +47,7 @@ foraRes[, pathway := factor(pathway, levels = rev(pathway))]
 plotORA(data = foraRes[1:8], x = -log10(padj), y = pathway, size = overlap, fill = 'constant')
 ```
 
-![ora](https://github.com/user-attachments/assets/50164e97-9f68-4546-b5f5-353bbe217862)
-<img src="https://github.com/user-attachments/assets/50164e97-9f68-4546-b5f5-353bbe217862" alt="ora" width="30%"/>
+<img src="https://github.com/user-attachments/assets/50164e97-9f68-4546-b5f5-353bbe217862" alt="ora" width="50%"/>
 
 
 
