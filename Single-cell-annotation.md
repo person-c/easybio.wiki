@@ -1,3 +1,6 @@
+
+# **Note**: This wiki is outdated, please see the [vignettes](https://cran.r-project.org/web/packages/easybio/vignettes/example-single-cell-annotation.html) or https://doi.org/10.1101/2024.09.14.609619
+
 # Run Seurat pbmc workflow
 
 Firstly, set the ggplot2 theme.
